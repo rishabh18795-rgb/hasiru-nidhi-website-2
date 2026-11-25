@@ -50,6 +50,8 @@ export function HeroBackdrop() {
       <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/25 to-forest-950/20" />
       <div className="absolute inset-0 bg-forest-950/35 sm:hidden" />
       <div className="absolute inset-0 bg-gradient-to-r from-forest-950/75 via-forest-950/25 to-transparent" />
+      {/* Header scrim: the transparent header sits over the bright sky on the right, where cream text measured only 2.2:1. */}
+      <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-forest-950/80 via-forest-950/55 to-transparent" />
     </div>
   );
 }
