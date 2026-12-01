@@ -61,8 +61,8 @@ describe("demo search mirrors the database search", () => {
     expect(r.results[0].slug).toBe("demo-green-valley-farm-stay");
   });
   it("filters by location text, property type, guests and price range", () => {
-    expect(slugs({ q: "ramanagara" })).toEqual(["demo-green-valley-farm-stay"]);
-    expect(slugs({ q: "nandi" })).toEqual(["demo-weekend-cycling-retreat"]);
+    expect(slugs({ q: "green valley" })).toEqual(["demo-green-valley-farm-stay"]);
+    expect(slugs({ q: "hill trails" })).toEqual(["demo-weekend-cycling-retreat"]);
     expect(slugs({ category: "cottage" })).toEqual(["demo-countryside-garden-cottage"]);
     expect(slugs({ guests: "10" })).toEqual(["demo-weekend-cycling-retreat"]);
     expect(slugs({ min: "5000", max: "7000" }).sort()).toEqual(["demo-countryside-garden-cottage", "demo-riverside-nature-escape"]);

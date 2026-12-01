@@ -105,7 +105,7 @@ export function StaySearchBar({ q = "", pin = "", checkin = "", checkout = "", g
         </div>
         <div className={cn(cell, divider, "col-span-2 sm:col-span-1 xl:max-w-[9.5rem] xl:flex-[0.8]")}>
           <label htmlFor={`${uid}-pin`} className={labelCls}><Hash className="h-3.5 w-3.5" aria-hidden="true" /> PIN code</label>
-          <input id={`${uid}-pin`} name="pin" value={pn} onChange={(e) => setPn(e.target.value.replace(/[^\d]/g, "").slice(0, 6))} inputMode="numeric" pattern="[0-9]{6}" maxLength={6} placeholder="e.g. 562112" autoComplete="postal-code" aria-invalid={Boolean(problems.pin) || undefined} aria-describedby={problems.pin ? errId : undefined} className={input} />
+          <input id={`${uid}-pin`} name="pin" value={pn} onChange={(e) => setPn(e.target.value.replace(/[^\d]/g, "").slice(0, 6))} inputMode="numeric" pattern="[0-9]{6}" maxLength={6} placeholder="6-digit PIN" autoComplete="postal-code" aria-invalid={Boolean(problems.pin) || undefined} aria-describedby={problems.pin ? errId : undefined} className={input} />
         </div>
         <div className={cn(cell, divider, "col-span-2 sm:col-span-1 xl:flex-[1.15]")}>
           <label htmlFor={`${uid}-in`} className={labelCls}><CalendarDays className="h-3.5 w-3.5" aria-hidden="true" /> Check-in</label>

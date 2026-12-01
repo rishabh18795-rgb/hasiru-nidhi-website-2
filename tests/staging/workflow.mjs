@@ -36,7 +36,7 @@ for (const [k, u] of Object.entries(sellers)) {
   await check(`seller ${k}: applies, admin verifies the business and approves the products capability separately`, async () => {
     let v = await vendorOf(u);
     if (!v || v.status !== "approved") {
-      await rpc(u, "save_vendor_profile", { p: { business_name: `Staging Seller ${k}`, business_type: "farm", description: "Staging test seller.", contact_name: `Seller ${k}`, contact_email: u.email, contact_phone: "+919800000000", address_line: "1 Test Road", city: "Bengaluru", state: "Karnataka", postal_code: "560078" } });
+      await rpc(u, "save_vendor_profile", { p: { business_name: `Staging Seller ${k}`, business_type: "farm", description: "Staging test seller.", contact_name: `Seller ${k}`, contact_email: u.email, contact_phone: "+919800000000", address_line: "1 Test Road", city: "Demo Town", state: "Karnataka", postal_code: "560078" } });
       await rpc(u, "submit_vendor_application", { p_capabilities: ["products"] });
       v = await vendorOf(u);
       await rpc(admin, "admin_review_vendor", { p_vendor: v.id, p_decision: "approve", p_reason: null });

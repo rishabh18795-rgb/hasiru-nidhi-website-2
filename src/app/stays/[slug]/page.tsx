@@ -220,7 +220,7 @@ export default async function StayPage({ params, searchParams }: { params: Param
                 </div>
                 <div>
                   <dt className="font-medium text-forest-950">{p.location_precision === "exact" ? "Location" : "Approximate location"}</dt>
-                  <dd className="mt-1 text-ink/75">{[location || "Karnataka", p.country].filter(Boolean).join(", ")}. The exact address is shared by the host after a booking is confirmed.</dd>
+                  <dd className="mt-1 text-ink/75">{[location, p.country].filter(Boolean).join(", ")}. The exact address is shared by the host after a booking is confirmed.</dd>
                   {hasPin ? (
                     <div className="mt-3 overflow-hidden rounded-xl ring-1 ring-forest-900/10">
                       <iframe title={`Map of the area around ${p.name}`} src={`https://www.google.com/maps?q=${encodeURIComponent(`${p.latitude},${p.longitude}`)}&z=${p.location_precision === "exact" ? 15 : 12}&output=embed`} className="h-56 w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

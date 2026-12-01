@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-/** Shared header checks. The no-backend suite shows 6 links (Shop and Services appear only when those modules are ON); the staging suite shows all 8. */
+/** Shared header checks. The no-backend suite shows 5 links (Shop and Services appear only when those modules are ON); the staging suite shows all 7. */
 export const DESKTOP_WIDTHS = [1366, 1440, 1536, 1920];
 export const MENU_WIDTHS = [360, 390, 768, 1024, 1280];
 

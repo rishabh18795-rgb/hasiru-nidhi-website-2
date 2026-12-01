@@ -49,7 +49,7 @@ describe("search_properties", () => {
   });
 
   it("matches by text across name, city and region", async () => {
-    expect((await search({ p_query: "ramanagara" })).map((r) => r.slug)).toEqual(["demo-green-valley-farm-stay"]);
+    expect((await search({ p_query: "green valley" })).map((r) => r.slug)).toEqual(["demo-green-valley-farm-stay"]);
     expect((await search({ p_query: "cottage" })).map((r) => r.slug)).toEqual(["demo-countryside-garden-cottage"]);
     expect(await search({ p_query: "nowhere-at-all" })).toHaveLength(0);
   });

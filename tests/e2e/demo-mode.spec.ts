@@ -49,7 +49,7 @@ test.describe("demo mode: Explore Stays", () => {
   });
 
   test("search and filters work: location, property type, guests, price range", async ({ page }) => {
-    await visit(page, "/demo/stays?q=nandi");
+    await visit(page, "/demo/stays?q=hill%20trails");
     await expect(cards(page)).toHaveCount(1);
     await expect(page.getByTestId("demo-result-count")).toHaveText(/1 demo stay/);
     await visit(page, "/demo/stays?category=cottage");

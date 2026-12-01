@@ -71,6 +71,9 @@ const nextConfig: NextConfig = {
   // Friendly aliases. (The host and admin login/registration pages are real pages outside the guarded route groups.)
   async redirects() {
     return [
+      // The separate Nature Stay page was merged into Explore Stays; old links and search results keep working.
+      { source: "/nature-stay", destination: "/stays", permanent: true },
+      { source: "/nature-stays", destination: "/stays", permanent: true },
       { source: "/login", destination: "/sign-in", permanent: false },
       { source: "/register", destination: "/sign-up", permanent: false },
       { source: "/host/profile", destination: "/host/settings", permanent: false },

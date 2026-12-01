@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const title = category === "all" ? "All products" : c?.name ?? "Shop";
   return {
     title: `${title}: Shop`,
-    description: c?.description ?? "Browse products from verified sellers on Hasiru Nidhi and check delivery to your PIN code.",
+    description: c?.description ?? "Browse products from approved sellers on Hasiru Nidhi and check delivery to your PIN code.",
     alternates: { canonical: `/shop/${category}` },
     robots: { index: false, follow: true }, // filtered and paged views are not indexed; the category landing is listed once products exist
   };
@@ -75,7 +75,7 @@ export default async function ShopCategoryPage({ params, searchParams }: { param
             ) : outcome.results.length === 0 ? (
               <div className="mt-4 rounded-2xl border border-dashed border-forest-900/20 bg-white/60 px-6 py-14 text-center">
                 <p className="font-display text-xl text-forest-950">{hasAnyFilter ? "No products match these filters" : current ? `No ${current.name.toLowerCase()} are listed yet` : "No products are listed yet"}</p>
-                <p className="mx-auto mt-2 max-w-md text-sm text-ink/65">{hasAnyFilter ? "Try a different PIN code, a wider price range, or clear the filters." : "Products appear here only after a verified seller lists them and our team approves them."}</p>
+                <p className="mx-auto mt-2 max-w-md text-sm text-ink/65">{hasAnyFilter ? "Try a different PIN code, a wider price range, or clear the filters." : "Products appear here only after an approved seller lists them and our team approves them."}</p>
                 <Link href={hasAnyFilter ? base : "/shop"} className="mt-5 inline-flex h-10 items-center rounded-full bg-forest-800 px-5 text-sm font-medium text-cream hover:bg-forest-700">{hasAnyFilter ? "Clear all filters" : "Back to the Shop"}</Link>
               </div>
             ) : (

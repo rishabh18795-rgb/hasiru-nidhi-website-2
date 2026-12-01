@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const open = (await getMarketplaceFlags()).products;
   return {
     title: "Shop: plants, tools, compost and farm produce",
-    description: "Plants, seeds, gardening tools, organic fertilisers, handmade goods and farm produce from verified sellers. Check delivery to your PIN code.",
+    description: "Plants, seeds, gardening tools, organic fertilisers, handmade goods and farm produce from sellers approved by our team. Check delivery to your PIN code.",
     alternates: { canonical: "/shop" },
     robots: open ? undefined : { index: false, follow: true },
   };
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 15;
 
 const PROMISES = [
-  { icon: ShieldCheck, title: "Verified sellers, reviewed listings", copy: "Every seller is verified by our team and every product is reviewed before it appears." },
+  { icon: ShieldCheck, title: "Approved sellers, reviewed listings", copy: "Our team approves each seller and reviews each product before it appears." },
   { icon: MapPinned, title: "Delivery where sellers deliver", copy: "Each seller lists the PIN codes they serve, and we check against them. We never assume delivery everywhere." },
   { icon: Truck, title: "Shipped by the seller", copy: "Sellers ship their own orders. Charges and timelines are shown once they are confirmed." },
 ];
@@ -47,7 +47,7 @@ export default async function ShopPage() {
       <PageHero
         eyebrow="Shop"
         title="From the garden to your doorstep."
-        description="Plants, tools, compost, handmade goods and farm produce from verified sellers, delivered only where they deliver."
+        description="Plants, tools, compost, handmade goods and farm produce from approved sellers, delivered only where they deliver."
         image={images.gardeningTools}
         imagePosition="50% 18%"
         crumb="Shop"
@@ -106,7 +106,7 @@ export default async function ShopPage() {
           ) : (
             <div className="mt-10 rounded-3xl border border-dashed border-forest-900/20 bg-white/60 px-6 py-14 text-center">
               <p className="font-display text-xl text-forest-950">No products are listed yet</p>
-              <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink/65">Products appear here only after a verified seller lists them and our team approves them. We never show sample products as if they were real.</p>
+              <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink/65">Products appear here only after an approved seller lists them and our team approves them. We never show sample products as if they were real.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <LinkButton href="/become-a-vendor" className="rounded-full bg-forest-800 px-6 text-cream hover:bg-forest-700">Become a vendor</LinkButton>
                 <LinkButton href="/stays" variant="outline" className="rounded-full border-forest-800/25 px-6 text-forest-900 hover:bg-forest-900/5">Explore nature stays</LinkButton>

@@ -21,7 +21,7 @@ const anyReq = (await c.service.from("service_requests").select("id").limit(1).m
 const anyOrder = (await c.service.from("orders").select("id").limit(1).maybeSingle()).data;
 
 const ROUTES = {
-  anon: ["/", "/stays", stay ? `/stays/${stay.slug}` : null, "/nature-stay", "/experiences", "/packages", "/gardening", "/gardening-landscaping", "/landscaping", "/cycling", "/gallery", "/about", "/faq", "/contact", "/blog",
+  anon: ["/", "/stays", stay ? `/stays/${stay.slug}` : null, "/experiences", "/experiences/creative-cultural", "/experiences/kids-family-fun", "/packages", "/gardening", "/gardening-landscaping", "/landscaping", "/cycling", "/gallery", "/about", "/faq", "/contact", "/blog",
     "/pricing", "/become-a-host", "/become-a-vendor", "/list-your-property", "/sign-in", "/sign-up", "/forgot-password", "/terms", "/privacy", "/cancellation-policy",
     "/shop", "/shop/all", `/shop/${prod.category_slug}`, `/shop/p/${prod.slug}`, `/vendors/${prod.vendor_slug}`, "/services", `/services/${svcRow.slug}`, "/services?pricing=fixed&pin=560078", "/shop/all?q=neem", "/no-such-page"],
   customer: ["/dashboard", "/dashboard/bookings", "/dashboard/orders", anyOrder ? `/dashboard/orders/${anyOrder.id}` : null, "/dashboard/requests", anyReq ? `/dashboard/requests/${anyReq.id}` : null, "/dashboard/addresses", "/dashboard/saved", "/dashboard/notifications", "/dashboard/profile", "/cart", "/checkout"],

@@ -27,7 +27,7 @@ export function PartnerApplicationForm() {
         <Field label="Email" htmlFor="p-email" error={e.email} required className="sm:col-span-2"><TextInput id="p-email" name="email" type="email" autoComplete="email" defaultValue={v.email} error={!!e.email} /></Field>
         <Field label="Property name" htmlFor="p-name" error={e.property_name} required className="sm:col-span-2"><TextInput id="p-name" name="property_name" defaultValue={v.property_name} error={!!e.property_name} /></Field>
         <Field label="City / town" htmlFor="p-city" error={e.city} required><TextInput id="p-city" name="city" defaultValue={v.city} error={!!e.city} /></Field>
-        <Field label="State" htmlFor="p-state" error={e.state}><TextInput id="p-state" name="state" defaultValue={v.state ?? "Karnataka"} /></Field>
+        <Field label="State" htmlFor="p-state" error={e.state} required><TextInput id="p-state" name="state" defaultValue={v.state ?? ""} required /></Field>
         <Field label="Property type" htmlFor="p-cat" error={e.category}>
           <NativeSelect id="p-cat" name="category" defaultValue={v.category ?? ""}><option value="">Choose one</option>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</NativeSelect>
         </Field>

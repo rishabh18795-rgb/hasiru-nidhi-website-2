@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const services = [
   { icon: Sprout, title: "Garden design & development", copy: "Layouts built around your light, soil, space and how you actually use the garden." },
   { icon: Leaf, title: "Lawn installation & maintenance", copy: "Natural-grass lawns, preparation and regular upkeep." },
-  { icon: Flower2, title: "Indoor & outdoor plants", copy: "Foliage, flowering and shade plants suited to Karnataka's climate." },
+  { icon: Flower2, title: "Indoor & outdoor plants", copy: "Foliage, flowering and shade plants suited to your local climate." },
   { icon: TreePine, title: "Ornamental & premium plants", copy: "Statement trees, palms and specimen plants for entrances and focal points." },
   { icon: Home, title: "Balcony & terrace gardening", copy: "Compact, low-weight planting schemes for apartments and rooftops." },
   { icon: Sun, title: "Vertical gardens & green walls", copy: "Living walls for courtyards, boundaries and indoor feature walls." },
@@ -34,7 +34,7 @@ export default function GardeningLandscapingPage() {
       <PageHero
         eyebrow="Services"
         title="Gardens designed to be lived in."
-        description="From a balcony of herbs to a resort landscape — tell us about your space and we'll come back with a plan and a quote."
+        description="From a balcony of herbs to a resort landscape — tell us about your space and we'll reply about what we can currently take on."
         image={images.rosePathway}
         crumb="Gardening & Landscaping"
         primaryCta={{ label: "Request a quote", href: "#quote" }}

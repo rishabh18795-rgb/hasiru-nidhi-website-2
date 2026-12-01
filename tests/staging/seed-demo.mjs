@@ -23,7 +23,7 @@ const seller = async (k) => {
   const u = await signedIn(env, c, `seller-${k.toLowerCase()}@staging.test`, `Staging Seller ${k}`);
   const vendor = (await svc.from("vendors").select("*").eq("owner_id", u.id).single()).data;
   if (vendor.status !== "approved") throw new Error(`Seller ${k} is not onboarded: run "npm run test:staging" once first.`);
-  await svc.from("vendors").update({ business_name: `${vendor.business_name.replace(/ \(demo\)$/, "")} (demo)`, description: NOTE, city: "Bengaluru", state: "Karnataka" }).eq("id", vendor.id);
+  await svc.from("vendors").update({ business_name: `${vendor.business_name.replace(/ \(demo\)$/, "")} (demo)`, description: NOTE, city: "Demo Town", state: "Karnataka" }).eq("id", vendor.id);
   await must(await u.client.rpc("set_vendor_service_areas", { p_scope: "delivery", p_codes: ["560"] }), "delivery areas");
   return { u, vendor };
 };

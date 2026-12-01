@@ -17,7 +17,7 @@ export function ServicesNotOpen() {
       />
       <section className="bg-cream py-20">
         <div className="container-nidhi max-w-3xl text-center">
-          <p className="text-base leading-relaxed text-ink/70">Gardening and landscaping help from verified providers will appear here after launch. In the meantime our gardening team still takes enquiries, and nothing about that changes.</p>
+          <p className="text-base leading-relaxed text-ink/70">Gardening and landscaping help from approved providers will appear here after launch. In the meantime you can send us a gardening enquiry.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <LinkButton href="/gardening#enquire" variant="outline" size="lg" className="rounded-full border-forest-800/25 px-7 text-forest-900 hover:bg-forest-900/5">Gardening enquiry</LinkButton>
           </div>

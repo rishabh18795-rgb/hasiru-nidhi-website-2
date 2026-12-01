@@ -54,7 +54,7 @@ export default async function Image() {
             color: "rgba(251,248,241,0.72)",
           }}
         >
-          A Nature Experience Retreat near Bengaluru
+          Nature stays · Experiences · Gardening · Landscaping
         </div>
       </div>
     ),

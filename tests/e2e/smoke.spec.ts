@@ -2,14 +2,14 @@ import { expect, test } from "@playwright/test";
 
 import { visit } from "./helpers";
 
-const PUBLIC_PAGES = ["/", "/stays", "/demo/stays", "/demo/stays/demo-green-valley-farm-stay", "/experiences", "/nature-stay", "/packages", "/pricing", "/blog", "/cycling", "/gardening-landscaping", "/about", "/gallery", "/list-your-property", "/become-a-host", "/become-a-vendor", "/contact", "/sign-in", "/sign-up", "/host/login", "/host/register", "/admin/login", "/gardening", "/forgot-password", "/privacy", "/terms", "/cancellation-policy"];
+const PUBLIC_PAGES = ["/", "/stays", "/demo/stays", "/demo/stays/demo-green-valley-farm-stay", "/experiences", "/experiences/creative-cultural", "/experiences/kids-family-fun", "/packages", "/pricing", "/blog", "/cycling", "/gardening-landscaping", "/about", "/gallery", "/list-your-property", "/become-a-host", "/become-a-vendor", "/contact", "/sign-in", "/sign-up", "/host/login", "/host/register", "/admin/login", "/gardening", "/forgot-password", "/privacy", "/terms", "/cancellation-policy"];
 
 test.describe("public site", () => {
   test("home page carries the brand headline, tagline and a working stay search", async ({ page }) => {
     await visit(page, "/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Escape the City.");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Embrace Nature.");
-    await expect(page.getByText("Cultivating Nature, Creating Memories.").first()).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Hasiru Nidhi");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("A World Closer to Nature");
+    await expect(page.getByText("Hasiru Nidhi is a nature-inspired brand dedicated to bringing people closer to nature").first()).toBeVisible();
 
     const search = page.locator('form[aria-label="Search stays"]');
     await search.locator('input[name="q"]').fill("Nandi Hills");

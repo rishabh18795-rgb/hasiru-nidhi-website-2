@@ -9,7 +9,7 @@ import { basePath } from "@/lib/base-path";
 
 export const metadata: Metadata = {
   title: "Become a vendor: sell, serve or host on Hasiru Nidhi",
-  description: "Apply to sell products, offer services or host nature stays on Hasiru Nidhi. Each is verified and approved separately.",
+  description: "Apply to sell products, offer services or host nature stays on Hasiru Nidhi. Each is reviewed and approved separately.",
   alternates: { canonical: `${basePath}/become-a-vendor` },
   robots: { index: false, follow: true },
 };
@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 const STEPS = [
   ["Apply", "Tell us about your business, and upload any documents we ask for."],
-  ["Get verified", "Our team reviews your business. Each thing you want to do, selling products, offering services or hosting stays, is approved separately."],
+  ["Get approved", "Our team reviews your business. Each thing you want to do, selling products, offering services or hosting stays, is approved separately."],
   ["List and manage", "Create listings from your vendor dashboard. Every listing is reviewed by our team before it goes live."],
 ];
 
@@ -44,7 +44,7 @@ export default async function BecomeAVendorPage() {
               <p className="mt-2 text-base leading-relaxed text-ink/70">We are preparing the marketplace and are not accepting vendor applications today. If you own a property in nature, you can already <a className="underline" href="/become-a-host">become a host</a>. For anything else, <a className="underline" href="/contact">contact us</a>.</p>
             </div>
           ) : null}
-          <SectionHeading eyebrow="How it will work" title="Verified first, listed second." />
+          <SectionHeading eyebrow="How it will work" title="Approved first, listed second." />
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {STEPS.map(([t, c], i) => (
               <li key={t} className="rounded-3xl bg-white p-7 ring-1 ring-forest-900/8">

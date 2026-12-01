@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 
 import { footerLinks, siteConfig } from "@/lib/site";
 import { basePath } from "@/lib/base-path";
@@ -21,11 +21,7 @@ export function Footer({ flags }: { flags?: { products: boolean; services: boole
             />
             <span className="font-display text-2xl text-cream">Hasiru Nidhi</span>
           </Link>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/75">
-            {siteConfig.tagline} — a nature experience retreat off Kanakapura
-            Road, Bengaluru. Cycling, gardening, farmhouse stays and slow days
-            outdoors.
-          </p>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/75">{siteConfig.brandDescription}</p>
           <div className="mt-6 flex gap-3">
             {[
               { icon: InstagramIcon, href: siteConfig.social.instagram, label: "Instagram" },
@@ -83,16 +79,8 @@ export function Footer({ flags }: { flags?: { products: boolean; services: boole
         </div>
 
         <div>
-          <p className="text-eyebrow text-sand-400">Visit Us</p>
+          <p className="text-eyebrow text-sand-400">Get in Touch</p>
           <ul className="mt-5 flex flex-col gap-3 text-sm text-cream/75">
-            <li className="flex gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sand-400" />
-              <span>
-                {siteConfig.contact.address.line1}, {siteConfig.contact.address.line2},{" "}
-                {siteConfig.contact.address.city}, {siteConfig.contact.address.state}{" "}
-                {siteConfig.contact.address.postalCode}
-              </span>
-            </li>
             {siteConfig.contact.phone ? (
               <li className="flex gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-sand-400" />

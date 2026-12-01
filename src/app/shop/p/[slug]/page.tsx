@@ -106,7 +106,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               <p className="mt-3 font-medium text-forest-950">{product.vendor.business_name}</p>
               {product.vendor.city ? <p className="text-sm text-ink/65">{[product.vendor.city, product.vendor.state].filter(Boolean).join(", ")}</p> : null}
               {product.vendor.description ? <p className="mt-3 text-sm leading-relaxed text-ink/70">{product.vendor.description}</p> : null}
-              <p className="mt-3 text-xs text-ink/65">This seller has been verified by Hasiru Nidhi. They ship their own orders.</p>
+              <p className="mt-3 text-xs text-ink/65">This seller has been approved by Hasiru Nidhi. They ship their own orders.</p>
               <Link href={`/vendors/${product.vendor.slug}`} className="mt-4 inline-flex h-10 items-center rounded-full border border-forest-900/20 px-5 text-sm font-medium text-forest-900 hover:bg-forest-50">View all products from this seller</Link>
             </div>
             </aside>

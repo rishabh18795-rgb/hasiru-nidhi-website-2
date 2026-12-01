@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { visit } from "./helpers";
 
-const PAGES = ["/nature-stay", "/cycling", "/experiences", "/packages", "/pricing", "/gallery", "/blog", "/blog/the-slow-case-for-cycling-through-farmland"];
+const PAGES = ["/stays", "/cycling", "/experiences", "/packages", "/pricing", "/gallery", "/blog", "/blog/the-slow-case-for-cycling-through-farmland"];
 
 test.describe("the seven completed public pages", () => {
   const titles = new Map<string, string>();

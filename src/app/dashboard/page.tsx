@@ -64,7 +64,7 @@ export default async function DashboardHome({ searchParams }: { searchParams: Pr
         </Card>
       ) : (
         <Card className="bg-forest-50">
-          <p className="text-sm text-forest-900">Own a property in Karnataka? <Link href="/become-a-host" className="font-medium underline">Learn about hosting with Hasiru Nidhi</Link>.</p>
+          <p className="text-sm text-forest-900">Own a property in nature? <Link href="/become-a-host" className="font-medium underline">Learn about hosting with Hasiru Nidhi</Link>.</p>
         </Card>
       )}
     </div>

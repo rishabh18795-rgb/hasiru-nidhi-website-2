@@ -70,7 +70,7 @@ test("1. a new account sees it is not a vendor yet, fills in the application and
   await vendor.getByLabel("Contact phone").fill("9876501234");
   await vendor.getByLabel("Contact email").fill(email);
   await vendor.getByLabel("Business address").fill("1 Farm Road");
-  await vendor.getByLabel("City").fill("Bengaluru");
+  await vendor.getByLabel("City").fill("Demo Town");
   await vendor.getByLabel("State").fill("Karnataka");
   await vendor.getByLabel("PIN code").fill("560078");
   await vendor.getByLabel(/Sell products/).check();

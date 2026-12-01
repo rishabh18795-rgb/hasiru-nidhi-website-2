@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const open = (await getMarketplaceFlags()).services;
   return {
     title: "Services: gardening and landscaping help",
-    description: "Book verified gardening providers for fixed-price visits or ask for a quotation. Check that a provider serves your PIN code first.",
+    description: "Book approved gardening providers for fixed-price visits or ask for a quotation. Check that a provider serves your PIN code first.",
     alternates: { canonical: "/services" },
     robots: open ? undefined : { index: false, follow: true },
   };
@@ -41,7 +41,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: SP 
       <div className="container-nidhi">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-ink/65"><Link href="/" className="inline-block py-2 hover:underline">Home</Link><ChevronRight className="h-3.5 w-3.5" aria-hidden="true" /><span aria-current="page" className="text-ink/80">Services</span></nav>
         <h1 className="mt-3 max-w-3xl text-4xl font-medium tracking-tight text-forest-950 sm:text-5xl">{title}</h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/70">{current?.description ?? "Garden design, planting, lawn and plant care from verified providers. Some services have a fixed price you can request straight away; others are quoted after the provider hears the details. Nothing is charged online yet."}</p>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/70">{current?.description ?? "Garden design, planting, lawn and plant care from approved providers. Some services have a fixed price you can request straight away; others are quoted after the provider hears the details. Nothing is charged online yet."}</p>
 
         <form action={base} method="get" role="search" aria-label="Search services" className="mt-6 grid gap-3 rounded-3xl bg-white p-4 ring-1 ring-forest-900/10 sm:grid-cols-[1fr_12rem_auto]">
           <label className="sr-only" htmlFor="svc-q">Search services</label>
@@ -84,7 +84,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: SP 
             ) : outcome.results.length === 0 ? (
               <div className="mt-4 rounded-2xl border border-dashed border-forest-900/20 bg-white/60 px-6 py-14 text-center">
                 <p className="font-display text-xl text-forest-950">{hasAnyFilter ? "No services match these filters" : "No services are listed yet"}</p>
-                <p className="mx-auto mt-2 max-w-md text-sm text-ink/65">{hasAnyFilter ? "Try a different PIN code, clear the filters, or send a general gardening enquiry." : "Services appear here only after a verified provider lists them and our team approves them. We never show sample providers as if they were real."}</p>
+                <p className="mx-auto mt-2 max-w-md text-sm text-ink/65">{hasAnyFilter ? "Try a different PIN code, clear the filters, or send a general gardening enquiry." : "Services appear here only after an approved provider lists them and our team approves them. We never show sample providers as if they were real."}</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
                   {hasAnyFilter ? <Link href={base} className="inline-flex h-10 items-center rounded-full bg-forest-800 px-5 text-sm font-medium text-cream hover:bg-forest-700">Clear all filters</Link> : <Link href="/become-a-vendor" className="inline-flex h-10 items-center rounded-full bg-forest-800 px-5 text-sm font-medium text-cream hover:bg-forest-700">Become a provider</Link>}
                   <Link href="/gardening#enquire" className="inline-flex h-10 items-center rounded-full border border-forest-900/20 px-5 text-sm font-medium text-forest-900 hover:bg-forest-50">Gardening enquiry</Link>

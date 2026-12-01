@@ -8,23 +8,23 @@ import { basePath } from "@/lib/base-path";
 
 export const metadata: Metadata = {
   title: "Gallery: the countryside, farm life and slow days",
-  description: "Photographs of Karnataka countryside, farm stays, cycling roads, gardens and evenings outdoors. Browse by category and open any photo full size.",
+  description: "Photographs of countryside, farm stays, cycling roads, gardens and evenings outdoors. Browse by category and open any photo full size.",
   alternates: { canonical: `${basePath}/gallery` },
 };
 
 const categories = ["Landscapes", "Stays", "Cycling", "Gardens and food", "Evenings", "People outdoors"];
 
 const items: PhotoItem[] = [
-  { src: images.heroSunriseFields, category: "Landscapes", caption: "Sunrise over paddy fields", alt: "Sunrise over green paddy fields and coconut palms in Karnataka" },
-  { src: images.mistyHills, category: "Landscapes", caption: "Misty hills near a village", alt: "Misty green hills above a village in Karnataka" },
-  { src: images.forestLightBeam, category: "Landscapes", caption: "A forest valley at dusk", alt: "A forested valley in the Western Ghats at dusk" },
-  { src: images.forestPath, category: "Landscapes", caption: "A winding hill road", alt: "A winding road through green hills in Karnataka" },
+  { src: images.heroSunriseFields, category: "Landscapes", caption: "Sunrise over paddy fields", alt: "Sunrise over green paddy fields and coconut palms" },
+  { src: images.mistyHills, category: "Landscapes", caption: "Misty hills near a village", alt: "Misty green hills above a village" },
+  { src: images.forestLightBeam, category: "Landscapes", caption: "A forest valley at dusk", alt: "A forested valley at dusk" },
+  { src: images.forestPath, category: "Landscapes", caption: "A winding hill road", alt: "A winding road through green hills" },
   { src: images.rosePathway, category: "Landscapes", caption: "A forest path of red soil", alt: "A forest path of red soil running between trees" },
-  { src: images.cabinMisty, category: "Stays", caption: "A tiled-roof verandah", alt: "The verandah of a tiled-roof farmhouse in Karnataka" },
+  { src: images.cabinMisty, category: "Stays", caption: "A tiled-roof verandah", alt: "The verandah of a tiled-roof farmhouse" },
   { src: images.farmhouseCottage, category: "Stays", caption: "A farmhouse courtyard", alt: "A farmhouse cottage courtyard in warm evening light" },
   { src: images.cozyInterior, category: "Stays", caption: "A shaded verandah corridor", alt: "A shaded verandah corridor of a country house" },
   { src: images.cyclistSoloHill, category: "Cycling", caption: "A family on a tree-lined lane", alt: "A family of three cycling along a tree-lined country lane" },
-  { src: images.cyclistsDuo, category: "Cycling", caption: "A plantation road", alt: "A scenic plantation road in the Karnataka countryside" },
+  { src: images.cyclistsDuo, category: "Cycling", caption: "A plantation road", alt: "A scenic plantation road in the countryside" },
   { src: images.forestRoadGold, category: "Cycling", caption: "A quiet road among coconut trees", alt: "A quiet rural road lined with coconut trees" },
   { src: images.strawberryHarvest, category: "Gardens and food", caption: "Among the flower beds", alt: "A smiling woman standing in a flower bed" },
   { src: images.eucalyptusBranch, category: "Gardens and food", caption: "Marigolds in bloom", alt: "Marigold flowers growing in a garden" },
@@ -54,7 +54,7 @@ export default function GalleryPage() {
         <div className="container-nidhi">
           <PhotoGallery items={items} categories={categories} />
           <p className="mt-10 max-w-3xl text-sm leading-relaxed text-ink/65">
-            These photographs are illustrative of the Karnataka countryside and rural life. They are not photographs of any particular listed property. Each stay shows its own host-supplied photographs on its page.
+            These photographs are illustrative of the countryside and rural life. They are not photographs of any particular listed property. Each stay shows its own host-supplied photographs on its page.
           </p>
         </div>
       </section>

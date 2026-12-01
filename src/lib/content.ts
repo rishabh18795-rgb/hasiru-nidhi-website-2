@@ -49,60 +49,57 @@ export const images = {
 } as const;
 
 export type PillarSlug =
-  | "nature-stay"
-  | "cycling"
-  | "gardening"
-  | "landscaping";
+  | "stay"
+  | "experience"
+  | "grow"
+  | "design";
 
 export interface Pillar {
   slug: PillarSlug;
   href: string;
-  icon: "Home" | "Bike" | "Sprout" | "TreePine";
+  icon: "Home" | "Compass" | "Sprout" | "TreePine";
   label: string;
   title: string;
   summary: string;
   image: string;
 }
 
+/** The four brand pillars. Wording supplied by the client (website change document, "Four Pillars"). */
 export const pillars: Pillar[] = [
   {
-    slug: "nature-stay",
-    href: "/nature-stay",
+    slug: "stay",
+    href: "/stays",
     icon: "Home",
     label: "01 — Stay",
-    title: "Nature Stay",
-    summary:
-      "Farm stays, cottages and eco-retreats set in the landscape, listed by their owners and reviewed by our team.",
-    image: images.cabinMisty,
+    title: "Nature Stays",
+    summary: "Discover farm stays, village homes, cottages and eco-retreats hosted by property owners.",
+    image: images.farmhouseCottage,
   },
   {
-    slug: "cycling",
-    href: "/cycling",
-    icon: "Bike",
-    label: "02 — Ride",
-    title: "Cycling",
-    summary:
-      "Quiet roads and farm tracks, ridden at the pace of the scenery. Look for cycling-friendly stays.",
+    slug: "experience",
+    href: "/experiences",
+    icon: "Compass",
+    label: "02 — Experience",
+    title: "Nature Experiences",
+    summary: "Explore cycling, nature walks, village activities and outdoor experiences that bring you closer to nature.",
     image: images.cyclistSoloHill,
   },
   {
-    slug: "gardening",
+    slug: "grow",
     href: "/gardening",
     icon: "Sprout",
     label: "03 — Grow",
     title: "Gardening Services",
-    summary:
-      "Hands in the soil, season by season. Learn how we raise a working kitchen garden, or bring the practice home.",
+    summary: "Discover gardening solutions, plant care, kitchen gardens and ways to bring more greenery into everyday life.",
     image: images.gardeningTools,
   },
   {
-    slug: "landscaping",
+    slug: "design",
     href: "/landscaping",
     icon: "TreePine",
     label: "04 — Design",
     title: "Landscaping",
-    summary:
-      "Land shaped with restraint — native planting, stone paths and water-wise design for grounds that mature gracefully.",
+    summary: "Create greener spaces through thoughtful landscaping, natural elements and sustainable garden design.",
     image: images.rosePathway,
   },
 ];
@@ -239,7 +236,7 @@ export const faqs: FaqEntry[] = [
   {
     question: "What is Hasiru Nidhi?",
     answer:
-      "Hasiru Nidhi is a marketplace for peaceful nature stays: farm stays, cottages, homestays and eco-retreats listed by their owners. It began as a working farm near Bengaluru and now also helps other property owners reach travellers. We also offer gardening services, which are separate from stay bookings.",
+      "Hasiru Nidhi is a marketplace for peaceful nature stays: farm stays, cottages, homestays and eco-retreats listed by their owners. It began as a working farm and is now building a platform that connects travellers with independent property owners. We also take gardening enquiries, which are separate from stay bookings.",
   },
   {
     question: "How do I find and request a stay?",
@@ -270,11 +267,6 @@ export const faqs: FaqEntry[] = [
     question: "Are Gardening Services part of a stay booking?",
     answer:
       "No. Gardening Services is a separate offering: you send an enquiry describing your space and our team replies. An enquiry never creates a stay booking, and a stay booking never creates a gardening job.",
-  },
-  {
-    question: "Where is the Hasiru Nidhi farm located?",
-    answer:
-      "We're just off Kanakapura Road in Harohalli, Bengaluru Rural. The final stretch is a quiet country road — we send a detailed map link with every confirmed booking.",
   },
   {
     question: "Can we visit for the day without an overnight stay?",
@@ -380,32 +372,5 @@ export const blogPosts: BlogPost[] = [
       "Away from city lights the sky is worth a look. Give your eyes a few minutes to adjust, put phones away, and see what you can find overhead. Clear, moonless nights show the most.",
       "Fire safety matters more than atmosphere. Keep children and loose clothing away from the flames, never leave a fire unattended, and follow your host's rules about where and when fires are allowed. Where a stay offers bonfire evenings, the listing will say so.",
     ],
-  },
-];
-
-export const stats = [
-  { value: "12", label: "Acres of working farmland" },
-  { value: String(experiences.length), label: "Kinds of experience a stay can offer" },
-  { value: String(stayCategories.length), label: "Kinds of nature stay to choose from" },
-];
-
-export const futureVentures = [
-  {
-    title: "The Plant Store",
-    description:
-      "A curated nursery counter for native and low-maintenance species, opening to the public.",
-    icon: "Sprout" as const,
-  },
-  {
-    title: "Landscaping Studio",
-    description:
-      "Taking our on-ground design practice to private gardens and campuses beyond Hasiru Nidhi.",
-    icon: "TreePine" as const,
-  },
-  {
-    title: "Wellness Retreat",
-    description:
-      "A dedicated wing for slow mornings, outdoor movement and guided rest — in early development.",
-    icon: "Leaf" as const,
   },
 ];

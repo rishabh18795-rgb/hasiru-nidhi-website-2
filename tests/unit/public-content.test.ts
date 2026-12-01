@@ -4,11 +4,12 @@ import { describe, expect, it } from "vitest";
 
 import { blogPosts, experiences, packages, stayCategories } from "../../src/lib/content";
 import { footerLinks, navLinks } from "../../src/lib/site";
+import { experienceCategories } from "../../src/lib/experience-categories";
 
 const SRC = path.resolve(__dirname, "../../src");
 const read = (f: string) => fs.readFileSync(path.join(SRC, f), "utf8");
 
-const PAGES = ["nature-stay", "cycling", "experiences", "packages", "pricing", "gallery", "blog"].map((p) => `app/${p}/page.tsx`);
+const PAGES = ["stays", "cycling", "experiences", "packages", "pricing", "gallery", "blog"].map((p) => `app/${p}/page.tsx`);
 const COPY = [...PAGES, "app/blog/[slug]/page.tsx", "lib/content.ts"];
 
 describe("the seven public pages make no claims the business has not confirmed", () => {
@@ -82,7 +83,7 @@ describe("navigation", () => {
     ...footerLinks.plan.map((l) => l.href),
   ];
   it("reaches every public section", () => {
-    for (const h of ["/stays", "/nature-stay", "/experiences", "/cycling", "/packages", "/pricing", "/gallery", "/blog", "/gardening-landscaping", "/become-a-host", "/about", "/contact"]) {
+    for (const h of ["/stays", "/experiences", "/cycling", "/packages", "/pricing", "/gallery", "/blog", "/gardening-landscaping", "/become-a-host", "/about", "/contact"]) {
       expect(hrefs, h).toContain(h);
     }
   });
@@ -91,7 +92,9 @@ describe("navigation", () => {
       const route = h.split(/[?#]/)[0];
       const dir = route === "/" ? "app" : `app${route}`;
       const exists = ["page.tsx", "page.ts"].some((f) => fs.existsSync(path.join(SRC, dir, f))) || fs.existsSync(path.join(SRC, "app/(portal)", route, "page.tsx"));
-      expect(exists, `${h} has no page`).toBe(true);
+      // Experience categories share one dynamic page; only the confirmed ones resolve.
+      const category = /^\/experiences\/([a-z-]+)$/.exec(route)?.[1];
+      expect(category ? experienceCategories.some((c) => c.slug === category) : exists, `${h} has no page`).toBe(true);
     }
   });
 });

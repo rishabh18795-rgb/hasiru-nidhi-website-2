@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const store = await getVendorStore(slug);
   return store
-    ? { title: `${store.business_name}: seller on Hasiru Nidhi`, description: (store.description || `Products from ${store.business_name}, a verified Hasiru Nidhi seller.`).slice(0, 155), alternates: { canonical: `/vendors/${store.slug}` } }
+    ? { title: `${store.business_name}: seller on Hasiru Nidhi`, description: (store.description || `Products from ${store.business_name}, an approved Hasiru Nidhi seller.`).slice(0, 155), alternates: { canonical: `/vendors/${store.slug}` } }
     : { title: "Seller", robots: { index: false, follow: true } };
 }
 
@@ -37,7 +37,7 @@ export default async function VendorStorePage({ params, searchParams }: { params
         <h1 className="mt-3 text-4xl font-medium tracking-tight text-forest-950 sm:text-5xl">{store.business_name}</h1>
         <p className="mt-2 flex items-center gap-1.5 text-sm text-ink/65">{store.city ? <><MapPin className="h-3.5 w-3.5" aria-hidden="true" />{[store.city, store.state].filter(Boolean).join(", ")} · </> : null}{store.product_count} {store.product_count === 1 ? "product" : "products"}</p>
         {store.description ? <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink/70">{store.description}</p> : null}
-        <p className="mt-3 text-xs text-ink/65">Verified by Hasiru Nidhi. This seller ships their own orders to the PIN codes they have listed.</p>
+        <p className="mt-3 text-xs text-ink/65">Approved by Hasiru Nidhi. This seller ships their own orders to the PIN codes they have listed.</p>
 
         {outcome.error ? (
           <div role="alert" className="mt-10 rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">We couldn&apos;t load this seller&apos;s products right now. <a href={base} className="underline">Retry</a></div>

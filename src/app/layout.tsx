@@ -71,19 +71,7 @@ const jsonLd = {
       ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
       ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
       image: `${siteConfig.url}/opengraph-image`,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: `${siteConfig.contact.address.line1}, ${siteConfig.contact.address.line2}`,
-        addressLocality: siteConfig.contact.address.city,
-        addressRegion: siteConfig.contact.address.state,
-        postalCode: siteConfig.contact.address.postalCode,
-        addressCountry: "IN",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: siteConfig.contact.coordinates.lat,
-        longitude: siteConfig.contact.coordinates.lng,
-      },
+      ...(siteConfig.contact.address ? { address: siteConfig.contact.address } : {}),
       sameAs: socialLinks,
     },
     {

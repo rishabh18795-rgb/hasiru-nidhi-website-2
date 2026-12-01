@@ -74,17 +74,18 @@ test("A1. the original Nature Stay: a guest requests a stay through the real boo
 });
 
 test("A2. the host sees the request on the host dashboard and accepts it; the guest sees it confirmed", async () => {
-  const { propId, ci } = (globalThis as Any).__stay;
+  const { propId } = (globalThis as Any).__stay;
   await signIn(host, "host@staging.test", "/host/bookings");
   await host.goto("/host/bookings");
   await expect(host.getByText(/staging cottage/i).first()).toBeVisible();
   await noSideScroll(host, "the host bookings page");
   const card = host.locator("div").filter({ hasText: `Journey test ${tag}` }).filter({ has: host.getByRole("button", { name: /accept/i }) }).last();
   await card.getByRole("button", { name: /accept/i }).click();
-  await expect.poll(async () => (await svc.from("bookings").select("status").eq("property_id", propId).eq("check_in", ci)).data?.[0]?.status, { timeout: 30_000 }).toBe("confirmed");
+  await expect.poll(async () => (await svc.from("bookings").select("status").eq("property_id", propId).eq("message", `Journey test ${tag}`)).data?.[0]?.status, { timeout: 30_000 }).toBe("confirmed");
   await customer.goto("/dashboard/bookings");
   await expect(customer.getByText(/confirmed/i).first()).toBeVisible();
-  const b = (await svc.from("bookings").select("id").eq("property_id", propId).eq("check_in", ci)).data[0];
+  // found by this run's own message: an earlier run may have used the same dates (its cancelled booking must not be picked up)
+  const b = (await svc.from("bookings").select("id").eq("property_id", propId).eq("message", `Journey test ${tag}`)).data[0];
   await rpc("customer", "cancel_booking", { p_booking: b.id, p_note: "Journey test cleanup" });
 });
 

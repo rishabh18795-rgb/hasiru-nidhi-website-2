@@ -10,21 +10,24 @@ export const OFFICIAL_EMAIL = "hasirunidhiofficial@gmail.com";
 export const siteConfig = {
   name: "Hasiru Nidhi",
   legalName: "Hasiru Nidhi Horizons Private Limited",
-  tagline: "Cultivating Nature, Creating Memories",
+  tagline: "A World Closer to Nature",
+  /** Client-approved brand description (also used in the footer). */
+  brandDescription:
+    "Hasiru Nidhi brings people closer to nature through unique stays, meaningful experiences, nature-inspired products and green-living solutions. Discover new ways to explore, connect and live closer to nature.",
   description:
-    "Find peaceful nature stays: farm stays, cottages and eco-retreats. Search by PIN code, see the full price and send a booking request. Owners can list their stay.",
+    "Nature stays, outdoor experiences, nature-inspired products and green-living solutions. Discover new ways to explore, connect and live closer to nature.",
   // Set NEXT_PUBLIC_SITE_URL to the production domain once it is connected.
   url: siteUrl,
   locale: "en_IN",
   keywords: [
-    "nature resort Bengaluru",
-    "farm stay Karnataka",
-    "eco tourism near Bangalore",
-    "cycling retreat",
-    "organic farm experience",
-    "corporate offsite Bengaluru",
-    "weekend getaway Kanakapura",
-    "sustainable tourism India",
+    "nature stays",
+    "farm stay",
+    "eco retreat",
+    "village homestay",
+    "nature experiences",
+    "gardening services",
+    "landscaping",
+    "sustainable living",
   ],
   contact: {
     // The phone number comes from environment configuration and is intentionally EMPTY by default: this project never invents a
@@ -34,16 +37,9 @@ export const siteConfig = {
     email: configured("NEXT_PUBLIC_CONTACT_EMAIL") || OFFICIAL_EMAIL,
     // Digits only, with country code (e.g. 9198XXXXXXXX). Admins can also set it in Admin > Settings.
     whatsappNumber: configured("NEXT_PUBLIC_WHATSAPP_NUMBER").replace(/\D/g, ""),
-    address: {
-      line1: "Hasiru Nidhi Nature Grounds",
-      line2: "Off Kanakapura Road, Harohalli",
-      city: "Bengaluru Rural",
-      state: "Karnataka",
-      postalCode: "562112",
-      country: "India",
-    },
-    mapUrl: "https://maps.google.com/?q=Harohalli,Karnataka",
-    coordinates: { lat: 12.6167, lng: 77.4333 },
+    // No street address is published: the owner asked for no location references on the website. If a registered address must be shown
+    // (for example for legal compliance), set NEXT_PUBLIC_BUSINESS_ADDRESS and it appears on the Contact page.
+    address: configured("NEXT_PUBLIC_BUSINESS_ADDRESS"),
   },
   social: {
     // Only configured profiles are shown or emitted in structured data.
@@ -61,12 +57,13 @@ export const siteConfig = {
 
 export const navLinks = [
   { label: "Explore Stays", href: "/stays" },
-  { label: "Nature Stay", href: "/nature-stay" },
   {
     label: "Experiences",
     href: "/experiences",
     children: [
       { label: "All Experiences", href: "/experiences" },
+      { label: "Creative & Cultural", href: "/experiences/creative-cultural" },
+      { label: "Kids & Family Fun", href: "/experiences/kids-family-fun" },
       { label: "Cycling & Outdoors", href: "/cycling" },
       { label: "Gallery", href: "/gallery" },
     ],
@@ -104,8 +101,7 @@ export const navLinks = [
 export const footerLinks = {
   explore: [
     { label: "Explore Stays", href: "/stays" },
-    { label: "Nature Stay", href: "/nature-stay" },
-    { label: "Experiences", href: "/experiences" },
+      { label: "Experiences", href: "/experiences" },
     { label: "Cycling & Outdoors", href: "/cycling" },
     { label: "Gallery", href: "/gallery" },
     { label: "The Journal", href: "/blog" },

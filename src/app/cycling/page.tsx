@@ -46,7 +46,7 @@ export default function CyclingPage() {
             />
           </div>
           <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem]">
-            <Image src={images.cyclistsDuo} alt="Two cyclists riding on a tree-lined road in the Karnataka countryside" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover" />
+            <Image src={images.cyclistsDuo} alt="Two cyclists riding on a tree-lined road in the countryside" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover" />
           </Reveal>
         </div>
       </section>

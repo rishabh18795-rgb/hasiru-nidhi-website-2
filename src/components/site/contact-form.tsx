@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { submitEnquiry } from "@/app/contact/actions";
 import { contactSubjects, enquirySchema, type EnquiryInput } from "@/lib/enquiry-schema";
+import { activityLabel } from "@/lib/experience-categories";
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -29,6 +30,7 @@ export function ContactForm() {
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
+    setValue,
   } = useForm<EnquiryInput>({
     resolver: zodResolver(enquirySchema),
     defaultValues: {
@@ -40,6 +42,14 @@ export function ContactForm() {
       website: "",
     },
   });
+
+  // "Enquire" on an activity links here with ?activity=<slug>. Only known activities pre-fill the form.
+  useEffect(() => {
+    const label = activityLabel(new URLSearchParams(window.location.search).get("activity") ?? "");
+    if (!label) return;
+    setValue("subject", "General enquiry");
+    setValue("message", `I'd like to know about this experience: ${label}.`);
+  }, [setValue]);
 
   async function onSubmit(data: EnquiryInput) {
     setSubmitError(null);

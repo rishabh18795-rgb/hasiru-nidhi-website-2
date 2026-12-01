@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const benefits = [
   { icon: Leaf, title: "A nature-first audience", copy: "Hasiru Nidhi is built for travellers who want greenery, cycling, gardens and slow days — not generic hotel stays." },
   { icon: CalendarCheck, title: "You control the calendar", copy: "Accept or decline every request, block dates for maintenance or personal use, and update details any time." },
-  { icon: ShieldCheck, title: "Reviewed, verified listings", copy: "Listings are reviewed by our team before going live, and hosts can earn a verified badge." },
+  { icon: ShieldCheck, title: "Reviewed listings", copy: "Listings are reviewed by our team before going live, and hosts can earn a verified badge." },
   { icon: Wallet, title: "Clear terms", copy: "Any commission or fee is agreed with you in advance. We don't promise bookings or income." },
 ];
 

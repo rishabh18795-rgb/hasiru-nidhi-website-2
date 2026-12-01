@@ -12,7 +12,7 @@ import { images } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "List your property",
-  description: "Partner with Hasiru Nidhi to list your farm stay, cottage, homestay or eco-retreat in Karnataka. Apply online; every listing is reviewed before it goes live.",
+  description: "Partner with Hasiru Nidhi to list your farm stay, cottage, homestay or eco-retreat. Apply online; every listing is reviewed before it goes live.",
   alternates: { canonical: "/list-your-property" },
 };
 
@@ -33,7 +33,7 @@ export default async function ListYourPropertyPage({ searchParams }: { searchPar
       <PageHero
         eyebrow="Partner with us"
         title="List your property with Hasiru Nidhi."
-        description="Reach travellers looking for quiet, nature-led stays in Karnataka. You stay in control of your property, calendar and house rules."
+        description="Reach travellers looking for quiet, nature-led stays. You stay in control of your property, calendar and house rules."
         image={images.farmhouseCottage}
         crumb="List Your Property"
         primaryCta={{ label: "Start Listing Your Property", href: "/host/properties/new" }}

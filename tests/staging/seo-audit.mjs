@@ -5,7 +5,7 @@ const BASE = process.env.AUDIT_BASE ?? "http://localhost:3401";
 const c = clients(loadEnv());
 const prod = (await c.anon.rpc("search_products", { p_limit: 1 })).data[0];
 const svc = (await c.anon.rpc("search_services", { p_limit: 1 })).data[0];
-const PAGES = ["/", "/stays", "/stays/staging-cottage-demo", "/nature-stay", "/experiences", "/gardening", "/about", "/contact", "/faq", "/become-a-host", "/become-a-vendor", "/shop", `/shop/p/${prod.slug}`, "/services", `/services/${svc.slug}`, "/packages", "/pricing", "/blog", "/privacy", "/terms", "/cancellation-policy", "/sign-in", "/cart"];
+const PAGES = ["/", "/stays", "/stays/staging-cottage-demo", "/experiences", "/experiences/creative-cultural", "/experiences/kids-family-fun", "/gardening", "/about", "/contact", "/faq", "/become-a-host", "/become-a-vendor", "/shop", `/shop/p/${prod.slug}`, "/services", `/services/${svc.slug}`, "/packages", "/pricing", "/blog", "/privacy", "/terms", "/cancellation-policy", "/sign-in", "/cart"];
 const tag = (h, re) => (h.match(re) ?? [])[1];
 const rows = []; const problems = [];
 for (const path of PAGES) {

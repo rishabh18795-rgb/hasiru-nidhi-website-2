@@ -33,7 +33,7 @@ await check("an approved stay with a photo is visible to the public through the 
   const existing = (await svc.from("properties").select("id").eq("slug", slug).maybeSingle()).data;
   if (existing) propId = existing.id;
   else {
-    const ins = await svc.from("properties").insert({ host_id: host.id, slug, name: "Staging Cottage (demo)", category_id: cat, description: "A demo cottage on the staging site, used to check the Nature Stay workflow. It is not a real property.", city: "Bengaluru", state: "Karnataka", max_guests: 4, price_inr: 4500, status: "approved", published_at: new Date().toISOString() }).select("id").single();
+    const ins = await svc.from("properties").insert({ host_id: host.id, slug, name: "Staging Cottage (demo)", category_id: cat, description: "A demo cottage on the staging site, used to check the Nature Stay workflow. It is not a real property.", city: "Demo Village", state: "Karnataka", max_guests: 4, price_inr: 4500, status: "approved", published_at: new Date().toISOString() }).select("id").single();
     assert(!ins.error, ins.error?.message);
     propId = ins.data.id;
   }

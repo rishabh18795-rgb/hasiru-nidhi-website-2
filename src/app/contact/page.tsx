@@ -18,10 +18,6 @@ export const metadata: Metadata = {
   alternates: { canonical: `${basePath}/contact` },
 };
 
-const mapQuery = encodeURIComponent(
-  `${siteConfig.contact.address.line1}, ${siteConfig.contact.address.line2}, ${siteConfig.contact.address.city}, ${siteConfig.contact.address.state}`
-);
-
 export default async function ContactPage() {
   const settings = await getPublicSettings();
   const whatsapp = whatsappLink(settings.whatsapp_number, whatsappMessage("general"));
@@ -91,32 +87,18 @@ export default async function ContactPage() {
                   </a>
                 </Reveal>
               ) : null}
-              <Reveal delay={0.2}>
-                <div className="flex items-start gap-4 rounded-2xl bg-forest-50 p-5">
-                  <MapPin className="mt-0.5 h-5 w-5 text-forest-700" />
-                  <div>
-                    <p className="text-sm font-medium text-forest-950">Visit Us</p>
-                    <p className="text-sm text-ink/65">
-                      {siteConfig.contact.address.line1},{" "}
-                      {siteConfig.contact.address.line2},{" "}
-                      {siteConfig.contact.address.city},{" "}
-                      {siteConfig.contact.address.state}{" "}
-                      {siteConfig.contact.address.postalCode}
-                    </p>
+              {siteConfig.contact.address ? (
+                <Reveal delay={0.2}>
+                  <div className="flex items-start gap-4 rounded-2xl bg-forest-50 p-5">
+                    <MapPin className="mt-0.5 h-5 w-5 text-forest-700" />
+                    <div>
+                      <p className="text-sm font-medium text-forest-950">Address</p>
+                      <p className="text-sm text-ink/65">{siteConfig.contact.address}</p>
+                    </div>
                   </div>
-                </div>
-              </Reveal>
+                </Reveal>
+              ) : null}
             </div>
-
-            <Reveal delay={0.25} className="mt-6 overflow-hidden rounded-2xl">
-              <iframe
-                title="Hasiru Nidhi location map"
-                src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-                className="h-64 w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </Reveal>
           </div>
 
           <div>

@@ -42,7 +42,7 @@ const activities = [
   {
     icon: Calendar,
     title: "Seasonal Workshops",
-    copy: "Periodic half-day workshops on topics like seed saving, container gardening and natural pest management, open to day visitors.",
+    copy: "Half-day workshops on topics like seed saving, container gardening and natural pest management, arranged by enquiry.",
     audience: "Day visitors, by seasonal schedule",
   },
 ];
@@ -53,7 +53,7 @@ export default function GardeningPage() {
       <PageHero
         eyebrow="Gardening Services"
         title="Gardens designed, planted and cared for."
-        description="Gardening is its own service at Hasiru Nidhi — separate from stay bookings. Tell us about your space and our team will come back to you with next steps."
+        description="Gardening is separate from stay bookings. Tell us about your space and our team will reply about what we can currently take on."
         image={images.gardeningTools}
         crumb="Gardening Services"
         primaryCta={{ label: "Enquire Now", href: "#enquire" }}
@@ -113,7 +113,7 @@ export default function GardeningPage() {
           <SectionHeading
             eyebrow="Guest experiences at the farm"
             title="From a short walkthrough to a full working session."
-            description="Separate from gardening services: these are activities guests can join at Hasiru Nidhi's own working garden."
+            description="Separate from gardening services. These garden activities are arranged by enquiry; ask what is currently available."
           />
           <StaggerGroup className="mt-14 grid gap-6 sm:grid-cols-2">
             {activities.map((activity) => (
@@ -148,7 +148,7 @@ export default function GardeningPage() {
           <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] lg:order-2">
             <Image
               src={images.eucalyptusBranch}
-              alt="Marigold flowers in bloom in the Hasiru Nidhi garden"
+              alt="Marigold flowers in bloom"
               fill
               sizes="(min-width: 1024px) 45vw, 90vw"
               className="object-cover"

@@ -60,7 +60,7 @@ export function GardeningQuoteForm() {
         <Field label="Phone" htmlFor="g-phone" error={e.phone}><TextInput id="g-phone" name="phone" type="tel" autoComplete="tel" defaultValue={state?.values?.phone} placeholder="+91 98765 43210" error={!!e.phone} /></Field>
         <Field label="Email" htmlFor="g-email" error={e.email} hint="Phone or email — at least one."><TextInput id="g-email" name="email" type="email" autoComplete="email" defaultValue={state?.values?.email} error={!!e.email} /></Field>
         <Field label="Project location" htmlFor="g-location" error={e.location} required><TextInput id="g-location" name="location" defaultValue={state?.values?.location} placeholder="Area, city" error={!!e.location} /></Field>
-        <Field label="PIN code" htmlFor="g-pin" error={e.pin_code} hint="Optional. Helps us check we can serve your area."><TextInput id="g-pin" name="pin_code" inputMode="numeric" maxLength={6} defaultValue={state?.values?.pin_code} placeholder="e.g. 562112" autoComplete="postal-code" error={!!e.pin_code} /></Field>
+        <Field label="PIN code" htmlFor="g-pin" error={e.pin_code} hint="Optional. Helps us check we can serve your area."><TextInput id="g-pin" name="pin_code" inputMode="numeric" maxLength={6} defaultValue={state?.values?.pin_code} placeholder="6-digit PIN" autoComplete="postal-code" error={!!e.pin_code} /></Field>
         <Field label="Property type" htmlFor="g-type" error={e.property_type} required>
           <NativeSelect id="g-type" name="property_type" defaultValue={state?.values?.property_type ?? ""} error={!!e.property_type}>
             <option value="" disabled>Choose one</option>

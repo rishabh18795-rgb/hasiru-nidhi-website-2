@@ -20,7 +20,7 @@ import { basePath } from "@/lib/base-path";
 export const metadata: Metadata = {
   title: "Landscaping",
   description:
-    "Nature-led landscaping and land design from the team behind Hasiru Nidhi's own grounds — native planting, water-conscious design and land planning near Bengaluru.",
+    "Nature-led landscaping and land design from the team behind Hasiru Nidhi's own grounds — native planting, water-conscious design and land planning.",
   alternates: { canonical: `${basePath}/landscaping` },
 };
 
@@ -81,7 +81,7 @@ export default function LandscapingPage() {
       <PageHero
         eyebrow="Pillar 04 — Design"
         title="Land shaped with restraint."
-        description="The grounds at Hasiru Nidhi weren't landscaped so much as gradually revealed — native planting, stone paths, and water-wise design that lets the site do most of the talking. We now bring the same practice to gardens beyond our own gate."
+        description="The grounds at Hasiru Nidhi weren't landscaped so much as gradually revealed — native planting, stone paths, and water-wise design that lets the site do most of the talking. For gardens beyond our own, send an enquiry and we will confirm what we can currently take on."
         image={images.rosePathway}
         crumb="Landscaping"
         primaryCta={{ label: "Request a Landscaping Quote", href: "/gardening-landscaping#quote" }}
@@ -117,8 +117,8 @@ export default function LandscapingPage() {
         <div className="container-nidhi">
           <SectionHeading
             eyebrow="Services"
-            title="A professional practice, not a hotel amenity."
-            description="Our landscaping studio works with private gardens, farms and campuses beyond Hasiru Nidhi — always starting with a site visit, never a catalogue."
+            title="What we hope to help with."
+            description="We aim to work with private gardens, farms and campuses, starting with a conversation and a site visit. Ask what we can currently take on."
             tone="light"
           />
           <StaggerGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -141,7 +141,7 @@ export default function LandscapingPage() {
           <Reveal className="relative mt-14 aspect-[21/9] overflow-hidden rounded-[2.5rem]">
             <Image
               src={images.rosePathway}
-              alt="A natural laterite-soil path through native planting at Hasiru Nidhi"
+              alt="A natural laterite-soil path through native planting"
               fill
               sizes="100vw"
               className="object-cover"
